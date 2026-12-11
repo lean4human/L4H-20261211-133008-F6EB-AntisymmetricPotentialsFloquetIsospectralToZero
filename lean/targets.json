@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-133008-F6EB-AntisymmetricPotentialsFloquetIsospectralToZero",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $q>3$, there exists a complex potential $V=(v_1,\\ldots,v_q)$ on one period of the one-dimensional lattice such that $V\\ne\\mathbf{0}$, $v_j=-v_{q+1-j}$ for every $1\\le j\\le q$, and the discrete periodic Schrödinger operator $\\Delta+V$ is Floquet isospectral to the free discrete Laplacian $\\Delta$.",
+          "title": "Existence of Antisymmetric Periodic Potentials Floquet Isospectral to Zero",
+          "value": "The conjecture asks whether every period above three admits a nonzero complex reflection-antisymmetric potential with the free Floquet spectrum."
+        },
+        "zh": {
+          "statement": "对每个整数 $q>3$，存在一维整数格上一个周期内的复值势 $V=(v_1,\\ldots,v_q)$，使得 $V\\ne\\mathbf{0}$，对每个 $1\\le j\\le q$ 都有 $v_j=-v_{q+1-j}$，且离散周期薛定谔算子 $\\Delta+V$ 与无势的离散拉普拉斯算子 $\\Delta$ Floquet 等谱。",
+          "title": "与零势 Floquet 等谱的反对称周期势的存在性",
+          "value": "该猜想询问每个大于三的周期是否都容许一个在反射下反对称、与零势具有相同 Floquet 谱的非零复值势。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matthew Faust",
+          "Leo Friedman",
+          "Gavin O’Malley",
+          "Rolando Ramos",
+          "Aaryan Sharma"
+        ],
+        "locator": "Section Four, Conjecture One, page nine",
+        "path": "README.md",
+        "prior_credit": "Faust, Friedman, O’Malley, Ramos, and Sharma proposed the conjecture. At the end of Section Four they prove the case of periods divisible by four using Theorem Three dot One of the earlier paper by Faust, Liu, Matos, Robinson, Plute, Tao, Tran, and Zhuang.",
+        "revision": "b4757c29f0c244b3c0aefdf3461cf21e1ee71500",
+        "sha256": "4d381ee3ad677c561bfe1ba6a7df4ba2b3aa23df8111fbfae4b4b32a6afbd3cd"
+      },
+      "state": "preparing",
+      "target_digest": "bfc70204d5a471ade9ab68fe662d7b6b6cd7829d798968f833b44d0eace5a5cb"
+    }
+  }
 }
