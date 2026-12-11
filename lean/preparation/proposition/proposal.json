@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $q>3$, there exists a complex potential $V=(v_1,\\ldots,v_q)$ on one period of the one-dimensional lattice",
+      "id": "period-domain",
+      "lean_fragment": "∀ q : ℕ, 3 < q →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "complex potential $V=(v_1,\\ldots,v_q)$ on one period of the one-dimensional lattice such that $V\\ne\\mathbf{0}$",
+      "id": "complex-nonzero-witness",
+      "lean_fragment": "∃ potential : Fin q → ℂ,\n      potential ≠ 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$v_j=-v_{q+1-j}$ for every $1\\le j\\le q$",
+      "id": "reflection-all-sites",
+      "lean_fragment": "∀ j : Fin q, potential j = -potential (Fin.rev j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At Floquet parameter one, $L_V$ is the $q\\times q$ matrix with diagonal $V$, entry one between cyclically adjacent distinct sites, and zero in the remaining entries.",
+      "id": "parameter-one-matrix",
+      "lean_fragment": "if i = j then potential i\n        else if (i.val + 1) % q = j.val ∨ (j.val + 1) % q = i.val then 1\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $D_V(\\lambda)=\\det(L_V-\\lambda I_q)$.",
+      "id": "polynomial-determinant",
+      "lean_fragment": "((floquetMatrix potential).map (Polynomial.C (R := ℂ)) -\n        (Polynomial.X : Polynomial ℂ) •\n          (1 : Matrix (Fin q) (Fin q) (Polynomial ℂ))).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In this one-dimensional setting, Floquet isospectrality to zero is equivalent to $D_V=D_{\\mathbf{0}}$ in $\\mathbb C[\\lambda]$.",
+      "id": "floquet-isospectrality",
+      "lean_fragment": "floquetCharPoly potential = floquetCharPoly 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b4757c29f0c244b3c0aefdf3461cf21e1ee71500",
+  "reading": {
+    "en": {
+      "contribution": "The proposition represents one period by its site values and compares the full characteristic polynomials of the corresponding cyclic Floquet matrices at parameter one. The comparison includes eigenvalue multiplicities.",
+      "credit": "Matthew Faust, Leo Friedman, Gavin O’Malley, Rolando Ramos, and Aaryan Sharma posed Conjecture One in Section Four. They give the case of periods divisible by four using a construction due to Faust, Liu, Matos, Robinson, Plute, Tao, Tran, and Zhuang.",
+      "motivation": "The free Floquet spectrum may also arise from complex periodic potentials. The conjecture asks whether one can impose reflection antisymmetry and still find a nonzero example at every integer period greater than three.",
+      "statement": "For every integer $q>3$, there exists a complex potential $V=(v_1,\\ldots,v_q)$ on one period of the one-dimensional lattice such that $V\\ne\\mathbf{0}$, $v_j=-v_{q+1-j}$ for every $1\\le j\\le q$, and the discrete periodic Schrödinger operator $\\Delta+V$ is Floquet isospectral to the free discrete Laplacian $\\Delta$.",
+      "title": "Existence of Antisymmetric Periodic Potentials Floquet Isospectral to Zero"
+    },
+    "zh": {
+      "contribution": "形式化用一个周期上的格点值表示势，再比较 Floquet 参数为一时两个循环矩阵的完整特征多项式，从而保留特征值的重数。",
+      "credit": "Matthew Faust、Leo Friedman、Gavin O’Malley、Rolando Ramos 与 Aaryan Sharma 在第四节提出猜想一。他们引用 Faust、Liu、Matos、Robinson、Plute、Tao、Tran 与 Zhuang 的构造，处理了周期为四的倍数的情形。",
+      "motivation": "复值周期势可能具有和零势相同的 Floquet 谱。这个猜想询问，要求势在反射下变号以后，是否仍能在每个大于三的整数周期找到非零的例子。",
+      "statement": "对每个整数 $q>3$，存在一维整数格上一个周期内的复值势 $V=(v_1,\\ldots,v_q)$，使得 $V\\ne\\mathbf{0}$，对每个 $1\\le j\\le q$ 都有 $v_j=-v_{q+1-j}$，且离散周期薛定谔算子 $\\Delta+V$ 与无势的离散拉普拉斯算子 $\\Delta$ Floquet 等谱。",
+      "title": "与零势 Floquet 等谱的反对称周期势的存在性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-133008-F6EB-AntisymmetricPotentialsFloquetIsospectralToZero",
+  "review_scope": {
+    "boundary_cases": "Period four is included and period three is excluded. An odd period has a fixed center that is forced to zero, while an even period has paired sites only. Periodicity allows repetition and the cyclic matrix includes the wraparound edge.",
+    "correspondence": {
+      "conclusion": "For each allowed period the proposition requires a witness whose characteristic polynomial is equal to that of the zero potential as a full polynomial over the complex numbers.",
+      "correspondence": "The Lean indices start at zero and range over one period. Reversing such an index implements the paper’s reflection. Modular neighbors give the cyclic entries, and the polynomial determinant gives the Floquet comparison with multiplicities.",
+      "definitions": "Section Two represents a periodic potential by one complex vector and uses the cyclic Floquet matrix at parameter one. Equation Three uses the determinant with the indeterminate subtracted from the diagonal. Section Four defines reflection antisymmetry.",
+      "hypotheses": "The period is strictly greater than three. Both parities are included and a period may be a multiple of a smaller period. The witness is complex, nonzero, and negated by reflection.",
+      "reviewer": "site-review-zgATPwLk4gOcGufWaME-LZUMLyGheezl1InOpFeNsdY",
+      "scope": "This is the existence assertion of Conjecture One. The specialized ideal describes the same spectral constraint. Conjecture Two asks for reflection symmetry and Conjecture Three addresses regularity and multiplicity.",
+      "source_statement": "Section Four, Conjecture One on page nine of the fixed preprint asks for a nonzero complex reflection-antisymmetric potential with the free Floquet spectrum at each integer period greater than three."
+    },
+    "dependencies": "The source correspondence uses Section Two on page three and the specialization on pages eight and nine. The Lean target imports Mathlib for complex numbers, finite indices, matrices, polynomials, and determinants.",
+    "domains": "The period is a natural number satisfying the strict lower bound, exactly representing the relevant integers. Both matrix axes and the potential are indexed by the residues of that period. The coefficient field is the complex numbers.",
+    "nonvacuity": "The period range is nonempty and reflected pairs permit nonzero vectors of either parity. The explicit nonzero condition excludes the automatic zero-potential solution. Equality with the free determinant remains a substantive constraint.",
+    "preparer": "site-publication-b4757c29f0c244b3c0aefdf3461cf21e1ee71500",
+    "reviewer": "site-review-zgATPwLk4gOcGufWaME-LZUMLyGheezl1InOpFeNsdY",
+    "source_sha256": "4d381ee3ad677c561bfe1ba6a7df4ba2b3aa23df8111fbfae4b4b32a6afbd3cd",
+    "target_digest": "bfc70204d5a471ade9ab68fe662d7b6b6cd7829d798968f833b44d0eace5a5cb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matthew Faust",
+      "Leo Friedman",
+      "Gavin O’Malley",
+      "Rolando Ramos",
+      "Aaryan Sharma"
+    ],
+    "locator": "Section Four, Conjecture One, page nine",
+    "path": "README.md",
+    "prior_credit": "Faust, Friedman, O’Malley, Ramos, and Sharma proposed the conjecture. At the end of Section Four they prove the case of periods divisible by four using Theorem Three dot One of the earlier paper by Faust, Liu, Matos, Robinson, Plute, Tao, Tran, and Zhuang.",
+    "revision": "b4757c29f0c244b3c0aefdf3461cf21e1ee71500",
+    "sha256": "4d381ee3ad677c561bfe1ba6a7df4ba2b3aa23df8111fbfae4b4b32a6afbd3cd"
+  },
+  "source_digest": "4d381ee3ad677c561bfe1ba6a7df4ba2b3aa23df8111fbfae4b4b32a6afbd3cd",
+  "sources": {
+    "README.md": {
+      "sha256": "4d381ee3ad677c561bfe1ba6a7df4ba2b3aa23df8111fbfae4b4b32a6afbd3cd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ q : ℕ, 3 < q →\n    let floquetMatrix (potential : Fin q → ℂ) : Matrix (Fin q) (Fin q) ℂ :=\n      fun i j =>\n        if i = j then potential i\n        else if (i.val + 1) % q = j.val ∨ (j.val + 1) % q = i.val then 1\n        else 0\n    let floquetCharPoly (potential : Fin q → ℂ) : Polynomial ℂ :=\n      ((floquetMatrix potential).map (Polynomial.C (R := ℂ)) -\n        (Polynomial.X : Polynomial ℂ) •\n          (1 : Matrix (Fin q) (Fin q) (Polynomial ℂ))).det\n    ∃ potential : Fin q → ℂ,\n      potential ≠ 0 ∧\n      (∀ j : Fin q, potential j = -potential (Fin.rev j)) ∧\n      floquetCharPoly potential = floquetCharPoly 0\n",
+    "state": "preparing",
+    "target_digest": "bfc70204d5a471ade9ab68fe662d7b6b6cd7829d798968f833b44d0eace5a5cb"
+  },
+  "target_id": "proposition"
+}

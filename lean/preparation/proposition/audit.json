@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Four is the first allowed period and five is the first allowed odd period. Period three and smaller periods lie outside the requirement.",
+      "clause": "period-domain",
+      "conclusion": "Every period in range must admit a single witness satisfying the three subsequent conjuncts.",
+      "definitions": "A period indexes a vector that extends to the integer lattice by repetition. Natural numbers represent all integer periods in range.",
+      "dependencies": "The period reading follows the vector representation in Section Two and the threshold in Conjecture One.",
+      "hypotheses": "The period must exceed three. Both parities are admitted and the least period may be smaller.",
+      "nonvacuity": "The allowed period set includes four and five, so the period condition leaves a substantive assertion.",
+      "quantifiers": "The leading universal quantifier selects the period before the witness, which may depend on the period.",
+      "scope_and_credit": "The five authors’ Conjecture One asks for the full period range, with divisibility by four treated separately in its partial proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition permits a zero central coordinate in an odd period and repeated blocks when the other constraints hold.",
+      "clause": "complex-nonzero-witness",
+      "conclusion": "The same nonzero vector must satisfy the reflection and spectral conjuncts.",
+      "definitions": "A function from the finite site index to the complex numbers represents the site values. Its zero is the everywhere zero function.",
+      "dependencies": "Section Two justifies the finite vector encoding. Mathlib supplies the complex scalars and finite site indices.",
+      "hypotheses": "The vector is complex valued and must differ from the zero function. Individual sites may have value zero.",
+      "nonvacuity": "Excluding the zero function prevents the free operator from being its own witness. Reflected pairs can carry nonzero entries.",
+      "quantifiers": "For each allowed period the existential quantifier chooses at least one complex vector of that period length.",
+      "scope_and_credit": "Conjecture One specifies a nonzero potential. The paper’s opening discussion identifies complex values as the relevant scalar domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an even period all sites pair off. In an odd period the fixed site vanishes over the complex numbers.",
+      "clause": "reflection-all-sites",
+      "conclusion": "The vector is negated by the specified reflection and has the described paired form in each parity.",
+      "definitions": "The reverse of a zero-based index is the last index minus that index. Translating to one-based indices gives the paper’s reflection.",
+      "dependencies": "Section Four, page eight supplies the reflection convention and the two vector forms. Mathlib supplies index reversal.",
+      "hypotheses": "The entries are complex and a reflected pair has values related by additive negation.",
+      "nonvacuity": "Both parities in range have reflected pairs whose values may be a nonzero complex number and its negative.",
+      "quantifiers": "The site quantifier is inside the choice of vector, so one witness obeys every reflection equality.",
+      "scope_and_credit": "Reflection with negation belongs to Conjecture One. The authors pose reflection with equal values separately in Conjecture Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last sites are neighbors. The diagonal is handled first and the allowed period range gives distinct neighbors.",
+      "clause": "parameter-one-matrix",
+      "conclusion": "The matrices entering the two determinants are the paper’s Floquet matrices evaluated at one.",
+      "definitions": "The diagonal holds the site potential. Either modular successor equality detects cyclic adjacency between distinct sites. Other entries are zero.",
+      "dependencies": "The displayed Floquet matrix in Section Two supplies all entries. Mathlib supplies the finite complex matrix type.",
+      "hypotheses": "The matrix is used for periods greater than three. At Floquet parameter one both corner weights are one.",
+      "nonvacuity": "Every allowed period yields a finite cycle with a diagonal on which a nonzero potential changes at least one matrix entry.",
+      "quantifiers": "The entry rule applies to every ordered pair of sites for both the candidate and free matrices.",
+      "scope_and_credit": "The parameter-one matrix follows Section Two, page three, for the one-dimensional discrete Laplacian used in Conjecture One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the size is odd, the sign of the leading coefficient follows the stated determinant convention. Both comparands use this convention.",
+      "clause": "polynomial-determinant",
+      "conclusion": "The construction implements Equation Three and records eigenvalues with their multiplicities.",
+      "definitions": "Embed the complex entries as constants, subtract the indeterminate times the identity, and take the determinant over the polynomial ring.",
+      "dependencies": "Equation Three fixes the convention. Mathlib supplies constant polynomials, the indeterminate, the matrix identity, and the determinant.",
+      "hypotheses": "The ring is the polynomial ring over the complex numbers and both determinants have the same matrix dimension at a fixed period.",
+      "nonvacuity": "The determinant has degree equal to the period. Equality constrains coefficients beyond the common leading term.",
+      "quantifiers": "The same polynomial construction is applied to each potential. The spectral variable is the indeterminate.",
+      "scope_and_credit": "The proof obligation uses the authors’ full characteristic polynomial. The specialized ideal is an equivalent description on antisymmetric vectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity uses the same period on both sides. At odd periods the reflected center is constrained by antisymmetry.",
+      "clause": "floquet-isospectrality",
+      "conclusion": "The determinant for the witness equals the determinant for zero as a full polynomial. After leading-term cancellation and vanishing at odd offsets, the remaining coefficients give the specialized generators.",
+      "definitions": "In Section Two the Floquet comparison includes multiplicities, so equality of the characteristic polynomials represents it at parameter one.",
+      "dependencies": "Section Two gives the spectral equivalence. Lemma Four dot Four, Corollary Four dot Five, and the generator definitions in Section Four explain the coefficient description.",
+      "hypotheses": "The parameter-one equivalence uses the one-dimensional periodic setting. The smaller coefficient system also uses antisymmetry.",
+      "nonvacuity": "The nonzeroness condition means an affirmative answer must exhibit a point other than the origin in the specialized zero set for each allowed period.",
+      "quantifiers": "For each period the polynomial identity is required of the same nonzero antisymmetric vector used in the other conjuncts.",
+      "scope_and_credit": "Conjecture One requires existence at every allowed period. The cited partial case covers periods divisible by four, and the separate regularity result supplies an instance at period fifteen.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f83751bf3897d338398d1520d1089b2ae98cb5db880a05ef63082922fe7415af",
+  "repository": "lean4human/L4H-20261211-133008-F6EB-AntisymmetricPotentialsFloquetIsospectralToZero",
+  "reviewer_operation": "site-review-zgATPwLk4gOcGufWaME-LZUMLyGheezl1InOpFeNsdY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked Conjecture One on page nine against its domain and Floquet definitions in Section Two and its reflection convention and specialized coefficients in Section Four. The frozen target retains the universal period, the existential complex nonzero witness, reflection on every site, cyclic adjacency, and equality of the full characteristic polynomials with the zero potential. Both parities are included. The cited special case and Conjectures Two and Three are separate from the proof obligation.",
+  "source_digest": "4d381ee3ad677c561bfe1ba6a7df4ba2b3aa23df8111fbfae4b4b32a6afbd3cd",
+  "target_id": "proposition"
+}

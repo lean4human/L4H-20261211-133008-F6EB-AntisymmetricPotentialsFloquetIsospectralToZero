@@ -24,6 +24,30 @@
           "value": "该猜想询问每个大于三的周期是否都容许一个在反射下反对称、与零势具有相同 Floquet 谱的非零复值势。"
         }
       },
+      "review": {
+        "boundary_cases": "Period four is included and period three is excluded. An odd period has a fixed center that is forced to zero, while an even period has paired sites only. Periodicity allows repetition and the cyclic matrix includes the wraparound edge.",
+        "correspondence": {
+          "conclusion": "For each allowed period the proposition requires a witness whose characteristic polynomial is equal to that of the zero potential as a full polynomial over the complex numbers.",
+          "correspondence": "The Lean indices start at zero and range over one period. Reversing such an index implements the paper’s reflection. Modular neighbors give the cyclic entries, and the polynomial determinant gives the Floquet comparison with multiplicities.",
+          "definitions": "Section Two represents a periodic potential by one complex vector and uses the cyclic Floquet matrix at parameter one. Equation Three uses the determinant with the indeterminate subtracted from the diagonal. Section Four defines reflection antisymmetry.",
+          "hypotheses": "The period is strictly greater than three. Both parities are included and a period may be a multiple of a smaller period. The witness is complex, nonzero, and negated by reflection.",
+          "reviewer": "site-review-zgATPwLk4gOcGufWaME-LZUMLyGheezl1InOpFeNsdY",
+          "scope": "This is the existence assertion of Conjecture One. The specialized ideal describes the same spectral constraint. Conjecture Two asks for reflection symmetry and Conjecture Three addresses regularity and multiplicity.",
+          "source_statement": "Section Four, Conjecture One on page nine of the fixed preprint asks for a nonzero complex reflection-antisymmetric potential with the free Floquet spectrum at each integer period greater than three."
+        },
+        "dependencies": "The source correspondence uses Section Two on page three and the specialization on pages eight and nine. The Lean target imports Mathlib for complex numbers, finite indices, matrices, polynomials, and determinants.",
+        "domains": "The period is a natural number satisfying the strict lower bound, exactly representing the relevant integers. Both matrix axes and the potential are indexed by the residues of that period. The coefficient field is the complex numbers.",
+        "evidence": {
+          "audit_sha256": "08d66bc0c729e5bdfe17c450c9242b50168efec55078c84d753c8cd2d2e24a05",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f83751bf3897d338398d1520d1089b2ae98cb5db880a05ef63082922fe7415af"
+        },
+        "nonvacuity": "The period range is nonempty and reflected pairs permit nonzero vectors of either parity. The explicit nonzero condition excludes the automatic zero-potential solution. Equality with the free determinant remains a substantive constraint.",
+        "preparer": "site-publication-b4757c29f0c244b3c0aefdf3461cf21e1ee71500",
+        "reviewer": "site-review-zgATPwLk4gOcGufWaME-LZUMLyGheezl1InOpFeNsdY",
+        "source_sha256": "4d381ee3ad677c561bfe1ba6a7df4ba2b3aa23df8111fbfae4b4b32a6afbd3cd",
+        "target_digest": "bfc70204d5a471ade9ab68fe662d7b6b6cd7829d798968f833b44d0eace5a5cb"
+      },
       "source": {
         "authors": [
           "Matthew Faust",
@@ -38,7 +62,7 @@
         "revision": "b4757c29f0c244b3c0aefdf3461cf21e1ee71500",
         "sha256": "4d381ee3ad677c561bfe1ba6a7df4ba2b3aa23df8111fbfae4b4b32a6afbd3cd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bfc70204d5a471ade9ab68fe662d7b6b6cd7829d798968f833b44d0eace5a5cb"
     }
   }
